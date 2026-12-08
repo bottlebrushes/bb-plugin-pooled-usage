@@ -38,8 +38,8 @@ export interface RawClaudePoolAccount {
 }
 
 interface Sample {
-  utilization: number | null | undefined;
-  resetAt: number | null | undefined;
+  utilization?: number | null;
+  resetAt?: number | null;
   status?: string | null;
 }
 

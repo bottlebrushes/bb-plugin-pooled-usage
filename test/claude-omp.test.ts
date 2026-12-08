@@ -11,7 +11,7 @@ import {
 import { sidebarUsagePrimarySummary } from "../lib/sidebar-usage.ts";
 
 test("reads the newest enabled Anthropic OAuth login from omp", (t) => {
-  const dir = mkdtempSync(path.join(tmpdir(), "usage-tracker-omp-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "pooled-usage-omp-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const dbPath = path.join(dir, "agent.db");
   const db = new DatabaseSync(dbPath);

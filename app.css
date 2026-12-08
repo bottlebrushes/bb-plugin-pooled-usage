@@ -1,4 +1,4 @@
-.usage-tracker-sidebar {
+.pooled-usage-sidebar {
   --usage-sidebar-width: 11.25rem;
   --usage-sidebar-surface: var(--sidebar, var(--background));
   --usage-sidebar-raised: var(--popover, var(--card));
@@ -38,41 +38,41 @@
   font-variant-numeric: tabular-nums;
 }
 
-.usage-tracker-sidebar[data-provider-count="1"] {
+.pooled-usage-sidebar[data-provider-count="1"] {
   --usage-sidebar-width: 6.5rem;
 }
 
-.usage-tracker-sidebar:is(
+.pooled-usage-sidebar:is(
     [data-provider-count="3"],
     [data-provider-count="4"]
   ) {
   --usage-sidebar-width: 7.25rem;
 }
 
-[data-collapsible="icon"] .usage-tracker-sidebar {
+[data-collapsible="icon"] .pooled-usage-sidebar {
   display: none;
 }
 
 /* bb's footer menu is `flex-row flex-wrap-reverse`, so a strip that no longer
  * fits wraps onto a line above the footer icons. Keep the row intact and let
  * the strip alone absorb the shortfall. */
-[data-sidebar="footer"] [data-sidebar="menu"]:has(> .usage-tracker-sidebar) {
+[data-sidebar="footer"] [data-sidebar="menu"]:has(> .pooled-usage-sidebar) {
   flex-wrap: nowrap;
 }
 
 [data-sidebar="footer"]
-  [data-sidebar="menu"]:has(> .usage-tracker-sidebar)
-  > *:not(.usage-tracker-sidebar) {
+  [data-sidebar="menu"]:has(> .pooled-usage-sidebar)
+  > *:not(.pooled-usage-sidebar) {
   flex: none;
 }
 
 /* Containing block for the details card; bb already sets this, asserted so the
  * card cannot escape to the viewport if that ever changes. */
-[data-sidebar="footer"]:has(.usage-tracker-sidebar) {
+[data-sidebar="footer"]:has(.pooled-usage-sidebar) {
   position: relative;
 }
 
-.usage-tracker-sidebar button {
+.pooled-usage-sidebar button {
   margin: 0;
   border: 0;
   appearance: none;
@@ -81,7 +81,7 @@
   font: inherit;
 }
 
-.usage-tracker-sidebar__strip {
+.pooled-usage-sidebar__strip {
   display: flex;
   width: 100%;
   min-width: 0;
@@ -91,8 +91,8 @@
   gap: 0.1875rem;
 }
 
-.usage-tracker-sidebar__provider,
-.usage-tracker-sidebar__summary {
+.pooled-usage-sidebar__provider,
+.pooled-usage-sidebar__summary {
   display: flex;
   min-width: 0;
   height: 2rem;
@@ -108,19 +108,19 @@
     opacity 140ms ease;
 }
 
-.usage-tracker-sidebar__provider:hover,
-.usage-tracker-sidebar__provider[aria-expanded="true"],
-.usage-tracker-sidebar__summary:hover,
-.usage-tracker-sidebar__summary[aria-expanded="true"] {
+.pooled-usage-sidebar__provider:hover,
+.pooled-usage-sidebar__provider[aria-expanded="true"],
+.pooled-usage-sidebar__summary:hover,
+.pooled-usage-sidebar__summary[aria-expanded="true"] {
   background: var(--usage-sidebar-hover);
 }
 
-.usage-tracker-sidebar__summary {
+.pooled-usage-sidebar__summary {
   padding: 0 0.25rem;
   gap: 0.25rem;
 }
 
-.usage-tracker-sidebar__summary-count {
+.pooled-usage-sidebar__summary-count {
   color: var(--usage-sidebar-muted);
   font-size: 0.625rem;
   font-weight: 600;
@@ -128,24 +128,24 @@
   white-space: nowrap;
 }
 
-.usage-tracker-sidebar__provider[data-status]:not([data-status="ok"]) {
+.pooled-usage-sidebar__provider[data-status]:not([data-status="ok"]) {
   opacity: 0.78;
 }
 
-.usage-tracker-sidebar__provider:focus-visible,
-.usage-tracker-sidebar__summary:focus-visible,
-.usage-tracker-sidebar__overview-provider:focus-visible,
-.usage-tracker-sidebar__refresh:focus-visible,
-.usage-tracker-sidebar__close:focus-visible,
-.usage-tracker-sidebar__windows:focus-visible,
-.usage-tracker-sidebar__reset-action:focus-visible {
+.pooled-usage-sidebar__provider:focus-visible,
+.pooled-usage-sidebar__summary:focus-visible,
+.pooled-usage-sidebar__overview-provider:focus-visible,
+.pooled-usage-sidebar__refresh:focus-visible,
+.pooled-usage-sidebar__close:focus-visible,
+.pooled-usage-sidebar__windows:focus-visible,
+.pooled-usage-sidebar__reset-action:focus-visible {
   outline: 2px solid var(--usage-sidebar-focus);
   outline-offset: 1px;
 }
 
-.usage-tracker-sidebar__mark,
-.usage-tracker-sidebar__summary-mark,
-.usage-tracker-sidebar__details-mark {
+.pooled-usage-sidebar__mark,
+.pooled-usage-sidebar__summary-mark,
+.pooled-usage-sidebar__details-mark {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -153,8 +153,8 @@
 }
 
 /* Matches the weight of bb's own footer glyphs (16px at 0.8 opacity). */
-.usage-tracker-sidebar__mark,
-.usage-tracker-sidebar__summary-mark {
+.pooled-usage-sidebar__mark,
+.pooled-usage-sidebar__summary-mark {
   width: 1.5rem;
   height: 1.5rem;
   opacity: 1;
@@ -162,42 +162,42 @@
 }
 
 /* The ringed provider mark needs extra room so the icon stays legible inside it. */
-.usage-tracker-sidebar__mark {
+.pooled-usage-sidebar__mark {
   width: 1.75rem;
   height: 1.75rem;
 }
 
-.usage-tracker-sidebar__details-mark[data-provider="claudeCode"] {
+.pooled-usage-sidebar__details-mark[data-provider="claudeCode"] {
   color: var(--usage-sidebar-claude);
 }
 
-.usage-tracker-sidebar__details-mark[data-provider="antigravity"] {
+.pooled-usage-sidebar__details-mark[data-provider="antigravity"] {
   color: #1a73e8;
 }
 
-.usage-tracker-sidebar__details-mark[data-provider="codex"] {
+.pooled-usage-sidebar__details-mark[data-provider="codex"] {
   color: #10a37f;
 }
 
-.usage-tracker-sidebar__drainable-mark {
+.pooled-usage-sidebar__drainable-mark {
   width: 1.75rem;
   height: 1.75rem;
   overflow: visible;
 }
 
-.usage-tracker-sidebar__drainable-mark circle {
+.pooled-usage-sidebar__drainable-mark circle {
   fill: none !important;
 }
 
-.usage-tracker-sidebar__mark svg:not(.usage-tracker-sidebar__drainable-mark),
-.usage-tracker-sidebar__summary-mark svg:not(.usage-tracker-sidebar__drainable-mark),
-.usage-tracker-sidebar__details-mark svg {
+.pooled-usage-sidebar__mark svg:not(.pooled-usage-sidebar__drainable-mark),
+.pooled-usage-sidebar__summary-mark svg:not(.pooled-usage-sidebar__drainable-mark),
+.pooled-usage-sidebar__details-mark svg {
   width: 100%;
   height: 100%;
   fill: currentColor;
 }
 
-.usage-tracker-sidebar__rail {
+.pooled-usage-sidebar__rail {
   position: relative;
   display: block;
   width: 100%;
@@ -210,7 +210,7 @@
 
 /* Lopsided shrink factor: the rail gives up space so the mark and the reading
  * never have to. */
-.usage-tracker-sidebar__provider > .usage-tracker-sidebar__rail {
+.pooled-usage-sidebar__provider > .pooled-usage-sidebar__rail {
   width: 1.25rem;
   height: 0.25rem;
   flex: 0 100 auto;
@@ -219,34 +219,34 @@
 /* Past the point where the rail has anything useful left to show, drop it. The
  * thresholds differ because a single-provider strip is itself narrower. */
 @container usage-strip (max-width: 15rem) {
-  .usage-tracker-sidebar__strip[data-provider-count="3"]
-    .usage-tracker-sidebar__provider
-    > .usage-tracker-sidebar__rail {
+  .pooled-usage-sidebar__strip[data-provider-count="3"]
+    .pooled-usage-sidebar__provider
+    > .pooled-usage-sidebar__rail {
     display: none;
   }
 }
 
 @container usage-strip (max-width: 10.75rem) {
-  .usage-tracker-sidebar__strip[data-provider-count="2"]
-    .usage-tracker-sidebar__provider
-    > .usage-tracker-sidebar__rail {
+  .pooled-usage-sidebar__strip[data-provider-count="2"]
+    .pooled-usage-sidebar__provider
+    > .pooled-usage-sidebar__rail {
     display: none;
   }
 }
 
 @container usage-strip (max-width: 6rem) {
-  .usage-tracker-sidebar__strip[data-provider-count="1"]
-    .usage-tracker-sidebar__provider
-    > .usage-tracker-sidebar__rail {
+  .pooled-usage-sidebar__strip[data-provider-count="1"]
+    .pooled-usage-sidebar__provider
+    > .pooled-usage-sidebar__rail {
     display: none;
   }
 }
 
-.usage-tracker-sidebar__rail[data-empty="true"] {
+.pooled-usage-sidebar__rail[data-empty="true"] {
   opacity: 0.5;
 }
 
-.usage-tracker-sidebar__fill {
+.pooled-usage-sidebar__fill {
   position: absolute;
   inset: 0 auto 0 0;
   min-width: 0;
@@ -255,19 +255,19 @@
   transition: width 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.usage-tracker-sidebar__rail[data-level="warning"]
-  .usage-tracker-sidebar__fill {
+.pooled-usage-sidebar__rail[data-level="warning"]
+  .pooled-usage-sidebar__fill {
   background: var(--usage-sidebar-warning);
 }
 
-.usage-tracker-sidebar__rail[data-level="critical"]
-  .usage-tracker-sidebar__fill {
+.pooled-usage-sidebar__rail[data-level="critical"]
+  .pooled-usage-sidebar__fill {
   background: var(--usage-sidebar-critical);
 }
 
 /* Hugs its text rather than filling a "100%"-wide box, which would leave a
  * short reading padded away from its mark. */
-.usage-tracker-sidebar__reading {
+.pooled-usage-sidebar__reading {
   width: max-content;
   flex: none;
   overflow: hidden;
@@ -280,33 +280,33 @@
   white-space: nowrap;
 }
 
-.usage-tracker-sidebar__provider[data-level="warning"]
-  .usage-tracker-sidebar__reading,
-.usage-tracker-sidebar__summary[data-level="warning"]
-  .usage-tracker-sidebar__reading,
-.usage-tracker-sidebar__overview-provider[data-level="warning"]
-  .usage-tracker-sidebar__reading,
-.usage-tracker-sidebar__window[data-level="warning"]
-  .usage-tracker-sidebar__window-heading strong {
+.pooled-usage-sidebar__provider[data-level="warning"]
+  .pooled-usage-sidebar__reading,
+.pooled-usage-sidebar__summary[data-level="warning"]
+  .pooled-usage-sidebar__reading,
+.pooled-usage-sidebar__overview-provider[data-level="warning"]
+  .pooled-usage-sidebar__reading,
+.pooled-usage-sidebar__window[data-level="warning"]
+  .pooled-usage-sidebar__window-heading strong {
   color: var(--usage-sidebar-warning);
 }
 
-.usage-tracker-sidebar__provider[data-level="critical"]
-  .usage-tracker-sidebar__reading,
-.usage-tracker-sidebar__summary[data-level="critical"]
-  .usage-tracker-sidebar__reading,
-.usage-tracker-sidebar__overview-provider[data-level="critical"]
-  .usage-tracker-sidebar__reading,
-.usage-tracker-sidebar__window[data-level="critical"]
-  .usage-tracker-sidebar__window-heading strong {
+.pooled-usage-sidebar__provider[data-level="critical"]
+  .pooled-usage-sidebar__reading,
+.pooled-usage-sidebar__summary[data-level="critical"]
+  .pooled-usage-sidebar__reading,
+.pooled-usage-sidebar__overview-provider[data-level="critical"]
+  .pooled-usage-sidebar__reading,
+.pooled-usage-sidebar__window[data-level="critical"]
+  .pooled-usage-sidebar__window-heading strong {
   color: var(--usage-sidebar-critical);
 }
 
 /* Narrowest tier: spacing and type size stay put, and the refresh button pays
  * the shortfall instead. The details card carries one of its own. */
 @container usage-strip (max-width: 12rem) {
-  .usage-tracker-sidebar__strip[data-provider-count="3"]
-    .usage-tracker-sidebar__refresh {
+  .pooled-usage-sidebar__strip[data-provider-count="3"]
+    .pooled-usage-sidebar__refresh {
     display: none;
   }
 }
@@ -315,24 +315,24 @@
  * tighten gap, icon size, font size, and provider padding so all 3
  * readings remain completely visible without truncation or wrapping. */
 @container usage-strip (max-width: 9.75rem) {
-  .usage-tracker-sidebar__strip[data-provider-count="3"] {
+  .pooled-usage-sidebar__strip[data-provider-count="3"] {
     gap: 0.125rem;
   }
 
-  .usage-tracker-sidebar__strip[data-provider-count="3"]
-    .usage-tracker-sidebar__provider {
+  .pooled-usage-sidebar__strip[data-provider-count="3"]
+    .pooled-usage-sidebar__provider {
     gap: 0.125rem;
     padding: 0 0.0625rem;
   }
 
-  .usage-tracker-sidebar__strip[data-provider-count="3"]
-    .usage-tracker-sidebar__mark {
+  .pooled-usage-sidebar__strip[data-provider-count="3"]
+    .pooled-usage-sidebar__mark {
     width: 0.75rem;
     height: 0.75rem;
   }
 
-  .usage-tracker-sidebar__strip[data-provider-count="3"]
-    .usage-tracker-sidebar__reading {
+  .pooled-usage-sidebar__strip[data-provider-count="3"]
+    .pooled-usage-sidebar__reading {
     font-size: 0.625rem;
     letter-spacing: -0.03em;
   }
@@ -340,21 +340,21 @@
 
 
 @container usage-strip (max-width: 8.5rem) {
-  .usage-tracker-sidebar__strip[data-provider-count="2"]
-    .usage-tracker-sidebar__refresh {
+  .pooled-usage-sidebar__strip[data-provider-count="2"]
+    .pooled-usage-sidebar__refresh {
     display: none;
   }
 }
 
 @container usage-strip (max-width: 5rem) {
-  .usage-tracker-sidebar__strip[data-provider-count="1"]
-    .usage-tracker-sidebar__refresh {
+  .pooled-usage-sidebar__strip[data-provider-count="1"]
+    .pooled-usage-sidebar__refresh {
     display: none;
   }
 }
 
-.usage-tracker-sidebar__refresh,
-.usage-tracker-sidebar__close {
+.pooled-usage-sidebar__refresh,
+.pooled-usage-sidebar__close {
   display: inline-flex;
   cursor: pointer;
   align-items: center;
@@ -367,40 +367,40 @@
     opacity 140ms ease;
 }
 
-.usage-tracker-sidebar__refresh {
+.pooled-usage-sidebar__refresh {
   width: 1.75rem;
   height: 2rem;
 }
 
-.usage-tracker-sidebar__refresh:hover[aria-disabled="false"],
-.usage-tracker-sidebar__close:hover {
+.pooled-usage-sidebar__refresh:hover[aria-disabled="false"],
+.pooled-usage-sidebar__close:hover {
   background: var(--usage-sidebar-hover);
   color: var(--usage-sidebar-text);
 }
 
-.usage-tracker-sidebar__refresh[aria-disabled="true"] {
+.pooled-usage-sidebar__refresh[aria-disabled="true"] {
   cursor: wait;
   opacity: 0.55;
 }
 
-.usage-tracker-sidebar__refresh[data-error="true"] {
+.pooled-usage-sidebar__refresh[data-error="true"] {
   color: var(--destructive);
 }
 
-.usage-tracker-sidebar__refresh svg,
-.usage-tracker-sidebar__close svg {
+.pooled-usage-sidebar__refresh svg,
+.pooled-usage-sidebar__close svg {
   width: 0.875rem;
   height: 0.875rem;
 }
 
-.usage-tracker-sidebar__refresh[data-loading="true"] svg {
-  animation: usage-tracker-sidebar-spin 800ms linear infinite;
+.pooled-usage-sidebar__refresh[data-loading="true"] svg {
+  animation: pooled-usage-sidebar-spin 800ms linear infinite;
 }
 
 /* Inset from the footer rather than sized by --sidebar-width: bb's resize
  * handle changes the real panel width without updating that variable (it reads
  * 256px on a 319px sidebar), which clipped the card's left edge. */
-.usage-tracker-sidebar__details {
+.pooled-usage-sidebar__details {
   position: absolute;
   z-index: 60;
   right: 0.5rem;
@@ -419,10 +419,10 @@
   background: var(--usage-sidebar-raised);
   box-shadow: 0 1rem 2.5rem
     color-mix(in srgb, var(--background) 68%, transparent);
-  animation: usage-tracker-sidebar-enter 120ms ease-out;
+  animation: pooled-usage-sidebar-enter 120ms ease-out;
 }
 
-.usage-tracker-sidebar__details-header {
+.pooled-usage-sidebar__details-header {
   display: flex;
   flex: none;
   min-width: 0;
@@ -433,7 +433,7 @@
   border-bottom: 1px solid var(--usage-sidebar-line);
 }
 
-.usage-tracker-sidebar__overview-list {
+.pooled-usage-sidebar__overview-list {
   display: flex;
   min-height: 0;
   flex-direction: column;
@@ -441,7 +441,7 @@
   overflow-y: auto;
 }
 
-.usage-tracker-sidebar__overview-provider {
+.pooled-usage-sidebar__overview-provider {
   display: grid;
   width: 100%;
   min-width: 0;
@@ -457,20 +457,20 @@
     opacity 140ms ease;
 }
 
-.usage-tracker-sidebar__overview-provider +
-  .usage-tracker-sidebar__overview-provider {
+.pooled-usage-sidebar__overview-provider +
+  .pooled-usage-sidebar__overview-provider {
   border-top: 1px solid var(--usage-sidebar-line);
 }
 
-.usage-tracker-sidebar__overview-provider:hover {
+.pooled-usage-sidebar__overview-provider:hover {
   background: var(--usage-sidebar-hover);
 }
 
-.usage-tracker-sidebar__overview-provider[data-status]:not([data-status="ok"]) {
+.pooled-usage-sidebar__overview-provider[data-status]:not([data-status="ok"]) {
   opacity: 0.78;
 }
 
-.usage-tracker-sidebar__overview-name {
+.pooled-usage-sidebar__overview-name {
   min-width: 0;
   overflow: hidden;
   font-size: 0.6875rem;
@@ -480,43 +480,43 @@
   white-space: nowrap;
 }
 
-.usage-tracker-sidebar__overview-provider > .usage-tracker-sidebar__rail {
+.pooled-usage-sidebar__overview-provider > .pooled-usage-sidebar__rail {
   height: 0.25rem;
 }
 
-.usage-tracker-sidebar__details-actions {
+.pooled-usage-sidebar__details-actions {
   display: flex;
   flex: none;
   align-items: center;
   gap: 0.125rem;
 }
 
-.usage-tracker-sidebar__details-actions .usage-tracker-sidebar__refresh,
-.usage-tracker-sidebar__details-actions .usage-tracker-sidebar__close {
+.pooled-usage-sidebar__details-actions .pooled-usage-sidebar__refresh,
+.pooled-usage-sidebar__details-actions .pooled-usage-sidebar__close {
   width: 1.5rem;
   height: 1.5rem;
 }
 
-.usage-tracker-sidebar__details-identity {
+.pooled-usage-sidebar__details-identity {
   display: flex;
   min-width: 0;
   align-items: center;
   gap: 0.5rem;
 }
 
-.usage-tracker-sidebar__details-mark {
+.pooled-usage-sidebar__details-mark {
   width: 1rem;
   height: 1rem;
 }
 
-.usage-tracker-sidebar__details-identity > div {
+.pooled-usage-sidebar__details-identity > div {
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 0.0625rem;
 }
 
-.usage-tracker-sidebar__details-identity strong {
+.pooled-usage-sidebar__details-identity strong {
   overflow: hidden;
   font-size: 0.75rem;
   font-weight: 650;
@@ -525,19 +525,19 @@
   white-space: nowrap;
 }
 
-.usage-tracker-sidebar__details-identity span {
+.pooled-usage-sidebar__details-identity span {
   color: var(--usage-sidebar-muted);
   font-size: 0.625rem;
   line-height: 1.2;
 }
 
-.usage-tracker-sidebar__close {
+.pooled-usage-sidebar__close {
   width: 1.5rem;
   height: 1.5rem;
   flex: none;
 }
 
-.usage-tracker-sidebar__windows {
+.pooled-usage-sidebar__windows {
   display: grid;
   min-height: 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -545,7 +545,7 @@
   overflow-y: auto;
 }
 
-.usage-tracker-sidebar__window {
+.pooled-usage-sidebar__window {
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -553,38 +553,38 @@
   padding: 0.625rem;
 }
 
-.usage-tracker-sidebar__window:nth-child(2) {
+.pooled-usage-sidebar__window:nth-child(2) {
   border-left: 1px solid var(--usage-sidebar-line);
 }
 
 /* Stack the side-by-side windows once the card follows a narrow sidebar down. */
 @container usage-details (max-width: 15rem) {
-  .usage-tracker-sidebar__windows {
+  .pooled-usage-sidebar__windows {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .usage-tracker-sidebar__window:nth-child(2) {
+  .pooled-usage-sidebar__window:nth-child(2) {
     border-top: 1px solid var(--usage-sidebar-line);
     border-left: 0;
   }
 }
 
-.usage-tracker-sidebar__windows[data-has-five-hour="false"] {
+.pooled-usage-sidebar__windows[data-has-five-hour="false"] {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.usage-tracker-sidebar__windows[data-has-five-hour="false"]
-  .usage-tracker-sidebar__window:nth-child(2) {
+.pooled-usage-sidebar__windows[data-has-five-hour="false"]
+  .pooled-usage-sidebar__window:nth-child(2) {
   border-top: 1px solid var(--usage-sidebar-line);
   border-left: 0;
 }
 
-.usage-tracker-sidebar__window:nth-child(n + 3) {
+.pooled-usage-sidebar__window:nth-child(n + 3) {
   grid-column: 1 / -1;
   border-top: 1px solid var(--usage-sidebar-line);
 }
 
-.usage-tracker-sidebar__window-heading {
+.pooled-usage-sidebar__window-heading {
   display: flex;
   min-width: 0;
   align-items: baseline;
@@ -595,30 +595,30 @@
   line-height: 1.2;
 }
 
-.usage-tracker-sidebar__window-heading > span {
+.pooled-usage-sidebar__window-heading > span {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.usage-tracker-sidebar__window-heading strong {
+.pooled-usage-sidebar__window-heading strong {
   flex: none;
   color: var(--usage-sidebar-text);
   font-size: 0.75rem;
   font-weight: 650;
 }
 
-.usage-tracker-sidebar__window > .usage-tracker-sidebar__rail {
+.pooled-usage-sidebar__window > .pooled-usage-sidebar__rail {
   height: 0.25rem;
 }
 
-.usage-tracker-sidebar__reset {
+.pooled-usage-sidebar__reset {
   color: var(--usage-sidebar-muted);
   font-size: 0.5625rem;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
-.usage-tracker-sidebar__message {
+.pooled-usage-sidebar__message {
   margin: 0;
   padding: 0.5rem 0.625rem;
   border-top: 1px solid var(--usage-sidebar-line);
@@ -627,7 +627,7 @@
   line-height: 1.4;
 }
 
-.usage-tracker-sidebar__resets {
+.pooled-usage-sidebar__resets {
   display: flex;
   flex: none;
   flex-direction: column;
@@ -636,7 +636,7 @@
   border-top: 1px solid var(--usage-sidebar-line);
 }
 
-.usage-tracker-sidebar__reset-heading {
+.pooled-usage-sidebar__reset-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -647,9 +647,9 @@
 }
 
 
-.usage-tracker-sidebar__reset-summary,
-.usage-tracker-sidebar__reset-confirmation p,
-.usage-tracker-sidebar__reset-message {
+.pooled-usage-sidebar__reset-summary,
+.pooled-usage-sidebar__reset-confirmation p,
+.pooled-usage-sidebar__reset-message {
   margin: 0;
   color: var(--usage-sidebar-muted);
   font-size: 0.625rem;
@@ -657,7 +657,7 @@
   overflow-wrap: anywhere;
 }
 
-.usage-tracker-sidebar__resets .usage-tracker-sidebar__reset-action {
+.pooled-usage-sidebar__resets .pooled-usage-sidebar__reset-action {
   display: inline-flex;
   width: 100%;
   min-height: 1.75rem;
@@ -680,7 +680,7 @@
     opacity 140ms ease;
 }
 
-.usage-tracker-sidebar__reset-action:hover:not(:disabled) {
+.pooled-usage-sidebar__reset-action:hover:not(:disabled) {
   border-color: color-mix(
     in srgb,
     var(--usage-sidebar-focus) 62%,
@@ -690,20 +690,20 @@
   box-shadow: 0 1px 2px color-mix(in srgb, var(--background) 22%, transparent);
 }
 
-.usage-tracker-sidebar__reset-action:active:not(:disabled) {
+.pooled-usage-sidebar__reset-action:active:not(:disabled) {
   transform: translateY(1px);
 }
 
-.usage-tracker-sidebar__reset-action:disabled {
+.pooled-usage-sidebar__reset-action:disabled {
   cursor: wait;
   opacity: 0.55;
 }
 
-.usage-tracker-sidebar__reset-start {
+.pooled-usage-sidebar__reset-start {
   align-self: stretch;
 }
 
-.usage-tracker-sidebar__resets .usage-tracker-sidebar__reset-confirm {
+.pooled-usage-sidebar__resets .pooled-usage-sidebar__reset-confirm {
   border-color: color-mix(
     in srgb,
     var(--usage-sidebar-focus) 42%,
@@ -712,22 +712,22 @@
   background: var(--usage-sidebar-hover);
 }
 
-.usage-tracker-sidebar__reset-actions {
+.pooled-usage-sidebar__reset-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
 }
 
-.usage-tracker-sidebar__reset-actions .usage-tracker-sidebar__reset-action {
+.pooled-usage-sidebar__reset-actions .pooled-usage-sidebar__reset-action {
   width: auto;
   flex: 1 1 0;
 }
 
-.usage-tracker-sidebar__resets .usage-tracker-sidebar__reset-cancel {
+.pooled-usage-sidebar__resets .pooled-usage-sidebar__reset-cancel {
   color: var(--usage-sidebar-muted);
 }
 
-.usage-tracker-sidebar__reset-confirmation {
+.pooled-usage-sidebar__reset-confirmation {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -737,16 +737,16 @@
   background: color-mix(in srgb, var(--usage-sidebar-hover) 48%, transparent);
 }
 
-.usage-tracker-sidebar__reset-message[data-kind="success"] {
+.pooled-usage-sidebar__reset-message[data-kind="success"] {
   color: var(--usage-sidebar-text);
 }
 
-.usage-tracker-sidebar__reset-message[data-kind="error"] {
+.pooled-usage-sidebar__reset-message[data-kind="error"] {
   color: var(--destructive);
 }
 
 
-.usage-tracker-sidebar__reset-widget {
+.pooled-usage-sidebar__reset-widget {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -755,31 +755,31 @@
   border-radius: calc(var(--radius, 0.625rem) - 0.25rem);
   border: 1px solid var(--usage-sidebar-line);
   background: color-mix(in srgb, var(--usage-sidebar-hover) 60%, transparent);
-  animation: usage-tracker-sidebar-enter 160ms ease;
+  animation: pooled-usage-sidebar-enter 160ms ease;
   position: relative;
 }
 
-.usage-tracker-sidebar__reset-widget[data-status="in-progress"] {
+.pooled-usage-sidebar__reset-widget[data-status="in-progress"] {
   border-color: color-mix(in srgb, #3b82f6 50%, var(--usage-sidebar-line));
   background: color-mix(in srgb, #3b82f6 10%, transparent);
 }
 
-.usage-tracker-sidebar__reset-widget[data-status="success"] {
+.pooled-usage-sidebar__reset-widget[data-status="success"] {
   border-color: color-mix(in srgb, #10b981 50%, var(--usage-sidebar-line));
   background: color-mix(in srgb, #10b981 12%, transparent);
 }
 
-.usage-tracker-sidebar__reset-widget[data-status="error"] {
+.pooled-usage-sidebar__reset-widget[data-status="error"] {
   border-color: color-mix(in srgb, var(--destructive) 50%, var(--usage-sidebar-line));
   background: color-mix(in srgb, var(--destructive) 12%, transparent);
 }
 
-.usage-tracker-sidebar__reset-widget[data-status="info"] {
+.pooled-usage-sidebar__reset-widget[data-status="info"] {
   border-color: color-mix(in srgb, #f59e0b 50%, var(--usage-sidebar-line));
   background: color-mix(in srgb, #f59e0b 10%, transparent);
 }
 
-.usage-tracker-sidebar__reset-widget-icon {
+.pooled-usage-sidebar__reset-widget-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -788,27 +788,27 @@
   flex: none;
 }
 
-.usage-tracker-sidebar__reset-widget[data-status="in-progress"] .usage-tracker-sidebar__reset-widget-icon {
+.pooled-usage-sidebar__reset-widget[data-status="in-progress"] .pooled-usage-sidebar__reset-widget-icon {
   color: #3b82f6;
 }
 
-.usage-tracker-sidebar__reset-widget[data-status="success"] .usage-tracker-sidebar__reset-widget-icon {
+.pooled-usage-sidebar__reset-widget[data-status="success"] .pooled-usage-sidebar__reset-widget-icon {
   color: #10b981;
 }
 
-.usage-tracker-sidebar__reset-widget[data-status="error"] .usage-tracker-sidebar__reset-widget-icon {
+.pooled-usage-sidebar__reset-widget[data-status="error"] .pooled-usage-sidebar__reset-widget-icon {
   color: var(--destructive);
 }
 
-.usage-tracker-sidebar__reset-widget[data-status="info"] .usage-tracker-sidebar__reset-widget-icon {
+.pooled-usage-sidebar__reset-widget[data-status="info"] .pooled-usage-sidebar__reset-widget-icon {
   color: #f59e0b;
 }
 
-.usage-tracker-sidebar__spin {
-  animation: usage-tracker-sidebar-spin 900ms linear infinite;
+.pooled-usage-sidebar__spin {
+  animation: pooled-usage-sidebar-spin 900ms linear infinite;
 }
 
-.usage-tracker-sidebar__reset-widget-content {
+.pooled-usage-sidebar__reset-widget-content {
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
@@ -816,21 +816,21 @@
   flex: 1 1 auto;
 }
 
-.usage-tracker-sidebar__reset-widget-title {
+.pooled-usage-sidebar__reset-widget-title {
   font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--usage-sidebar-text);
 }
 
-.usage-tracker-sidebar__reset-widget-detail {
+.pooled-usage-sidebar__reset-widget-detail {
   margin: 0;
   font-size: 0.5625rem;
   line-height: 1.3;
   color: color-mix(in srgb, var(--usage-sidebar-text) 72%, transparent);
 }
 
-.usage-tracker-sidebar__reset-widget-dismiss {
+.pooled-usage-sidebar__reset-widget-dismiss {
   border: none;
   background: transparent;
   color: var(--usage-sidebar-muted);
@@ -842,17 +842,17 @@
   opacity: 0.7;
 }
 
-.usage-tracker-sidebar__reset-widget-dismiss:hover {
+.pooled-usage-sidebar__reset-widget-dismiss:hover {
   opacity: 1;
   background: var(--usage-sidebar-hover);
 }
-@keyframes usage-tracker-sidebar-spin {
+@keyframes pooled-usage-sidebar-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-@keyframes usage-tracker-sidebar-enter {
+@keyframes pooled-usage-sidebar-enter {
   from {
     transform: translateY(0.1875rem);
     opacity: 0;
@@ -860,21 +860,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .usage-tracker-sidebar__fill,
-  .usage-tracker-sidebar__provider,
-  .usage-tracker-sidebar__refresh,
-  .usage-tracker-sidebar__close,
-  .usage-tracker-sidebar__reset-action {
+  .pooled-usage-sidebar__fill,
+  .pooled-usage-sidebar__provider,
+  .pooled-usage-sidebar__refresh,
+  .pooled-usage-sidebar__close,
+  .pooled-usage-sidebar__reset-action {
     transition: none;
   }
 
-  .usage-tracker-sidebar__refresh[data-loading="true"] svg,
-  .usage-tracker-sidebar__details {
+  .pooled-usage-sidebar__refresh[data-loading="true"] svg,
+  .pooled-usage-sidebar__details {
     animation: none;
   }
 }
 
-.usage-tracker-sidebar__details-body {
+.pooled-usage-sidebar__details-body {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
@@ -883,7 +883,7 @@
   overflow-y: auto;
 }
 
-.usage-tracker-sidebar__accounts {
+.pooled-usage-sidebar__accounts {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -891,14 +891,14 @@
   border-top: 1px solid var(--usage-sidebar-line);
 }
 
-.usage-tracker-sidebar__accounts-header {
+.pooled-usage-sidebar__accounts-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
 }
 
-.usage-tracker-sidebar__accounts-heading {
+.pooled-usage-sidebar__accounts-heading {
   display: flex;
   align-items: center;
   gap: 0.375rem;
@@ -909,7 +909,7 @@
   letter-spacing: 0.03em;
 }
 
-.usage-tracker-sidebar__accounts-count {
+.pooled-usage-sidebar__accounts-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -921,12 +921,12 @@
   background: var(--usage-sidebar-hover);
   color: var(--usage-sidebar-muted);
 }
-.usage-tracker-sidebar__accounts-list {
+.pooled-usage-sidebar__accounts-list {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
-.usage-tracker-sidebar__account-item {
+.pooled-usage-sidebar__account-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -938,16 +938,16 @@
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-.usage-tracker-sidebar__account-item:hover {
+.pooled-usage-sidebar__account-item:hover {
   background: color-mix(in srgb, var(--usage-sidebar-hover) 65%, transparent);
 }
 
-.usage-tracker-sidebar__account-item[data-active="true"] {
+.pooled-usage-sidebar__account-item[data-active="true"] {
   border-color: color-mix(in srgb, #10b981 40%, var(--usage-sidebar-line));
   background: color-mix(in srgb, #10b981 8%, transparent);
 }
 
-.usage-tracker-sidebar__account-item[data-viewed="true"]:not([data-active="true"]) {
+.pooled-usage-sidebar__account-item[data-viewed="true"]:not([data-active="true"]) {
   border-color: color-mix(
     in srgb,
     var(--usage-sidebar-focus) 50%,
@@ -956,11 +956,11 @@
   background: color-mix(in srgb, var(--usage-sidebar-hover) 75%, transparent);
 }
 
-.usage-tracker-sidebar__account-item[data-enabled="false"] {
+.pooled-usage-sidebar__account-item[data-enabled="false"] {
   opacity: 0.6;
 }
 
-.usage-tracker-sidebar__account-main {
+.pooled-usage-sidebar__account-main {
   display: flex;
   align-items: center;
   gap: 0.3125rem;
@@ -969,7 +969,7 @@
   cursor: pointer;
 }
 
-.usage-tracker-sidebar__account-indicator {
+.pooled-usage-sidebar__account-indicator {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -979,29 +979,29 @@
   color: #10b981;
 }
 
-.usage-tracker-sidebar__account-indicator svg {
+.pooled-usage-sidebar__account-indicator svg {
   width: 0.75rem;
   height: 0.75rem;
 }
 
-.usage-tracker-sidebar__account-details {
+.pooled-usage-sidebar__account-details {
   display: flex;
   flex-direction: column;
   gap: 0.0625rem;
   min-width: 0;
 }
 
-.usage-tracker-sidebar__account-item[data-provider="claude"] .usage-tracker-sidebar__account-details {
+.pooled-usage-sidebar__account-item[data-provider="claude"] .pooled-usage-sidebar__account-details {
   flex: 1;
 }
 
-.usage-tracker-sidebar__pool-mark {
+.pooled-usage-sidebar__pool-mark {
   display: flex;
   flex: none;
   color: var(--usage-sidebar-text);
 }
 
-.usage-tracker-sidebar__account-reset {
+.pooled-usage-sidebar__account-reset {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -1009,19 +1009,19 @@
   text-align: center;
 }
 
-.usage-tracker-sidebar__reset-expiry {
+.pooled-usage-sidebar__reset-expiry {
   color: var(--usage-sidebar-muted);
   font-size: 0.5rem;
   line-height: 1.2;
   white-space: nowrap;
 }
 
-.usage-tracker-sidebar__account-name-row {
+.pooled-usage-sidebar__account-name-row {
   display: flex;
   align-items: center;
   gap: 0.375rem;
 }
-.usage-tracker-sidebar__account-name {
+.pooled-usage-sidebar__account-name {
   font-size: 0.625rem;
   font-weight: 600;
   color: var(--usage-sidebar-text);
@@ -1030,7 +1030,7 @@
   white-space: nowrap;
 }
 
-.usage-tracker-sidebar__account-badge {
+.pooled-usage-sidebar__account-badge {
   display: inline-flex;
   align-items: center;
   padding: 0 0.25rem;
@@ -1042,12 +1042,12 @@
   color: #10b981;
 }
 
-.usage-tracker-sidebar__account-badge[data-disabled="true"] {
+.pooled-usage-sidebar__account-badge[data-disabled="true"] {
   background: color-mix(in srgb, var(--destructive) 18%, transparent);
   color: var(--destructive);
 }
 
-.usage-tracker-sidebar__account-meta {
+.pooled-usage-sidebar__account-meta {
   font-size: 0.5625rem;
   line-height: 1.2;
   color: var(--usage-sidebar-muted);
@@ -1056,15 +1056,15 @@
   text-overflow: ellipsis;
 }
 
-.usage-tracker-sidebar__account-actions {
+.pooled-usage-sidebar__account-actions {
   display: flex;
   align-items: center;
   gap: 0.25rem;
   flex: none;
 }
 
-.usage-tracker-sidebar .usage-tracker-sidebar__account-btn,
-.usage-tracker-sidebar button.usage-tracker-sidebar__account-btn {
+.pooled-usage-sidebar .pooled-usage-sidebar__account-btn,
+.pooled-usage-sidebar button.pooled-usage-sidebar__account-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1082,32 +1082,32 @@
   transition: background-color 140ms ease, border-color 140ms ease !important;
 }
 
-.usage-tracker-sidebar .usage-tracker-sidebar__account-btn:hover:not(:disabled),
-.usage-tracker-sidebar button.usage-tracker-sidebar__account-btn:hover:not(:disabled) {
+.pooled-usage-sidebar .pooled-usage-sidebar__account-btn:hover:not(:disabled),
+.pooled-usage-sidebar button.pooled-usage-sidebar__account-btn:hover:not(:disabled) {
   background: var(--usage-sidebar-hover) !important;
 }
 
-.usage-tracker-sidebar .usage-tracker-sidebar__account-btn:disabled,
-.usage-tracker-sidebar button.usage-tracker-sidebar__account-btn:disabled {
+.pooled-usage-sidebar .pooled-usage-sidebar__account-btn:disabled,
+.pooled-usage-sidebar button.pooled-usage-sidebar__account-btn:disabled {
   opacity: 0.5 !important;
   cursor: wait !important;
 }
 
-.usage-tracker-sidebar .usage-tracker-sidebar__account-switch-btn,
-.usage-tracker-sidebar button.usage-tracker-sidebar__account-switch-btn {
+.pooled-usage-sidebar .pooled-usage-sidebar__account-switch-btn,
+.pooled-usage-sidebar button.pooled-usage-sidebar__account-switch-btn {
   background: color-mix(in srgb, #10b981 16%, transparent) !important;
   border-color: color-mix(in srgb, #10b981 38%, var(--usage-sidebar-line)) !important;
   color: #10b981 !important;
 }
 
-.usage-tracker-sidebar .usage-tracker-sidebar__account-switch-btn:hover:not(:disabled),
-.usage-tracker-sidebar button.usage-tracker-sidebar__account-switch-btn:hover:not(:disabled) {
+.pooled-usage-sidebar .pooled-usage-sidebar__account-switch-btn:hover:not(:disabled),
+.pooled-usage-sidebar button.pooled-usage-sidebar__account-switch-btn:hover:not(:disabled) {
   background: color-mix(in srgb, #10b981 26%, transparent) !important;
   border-color: color-mix(in srgb, #10b981 50%, transparent) !important;
 }
 
-.usage-tracker-sidebar .usage-tracker-sidebar__account-remove-btn,
-.usage-tracker-sidebar button.usage-tracker-sidebar__account-remove-btn {
+.pooled-usage-sidebar .pooled-usage-sidebar__account-remove-btn,
+.pooled-usage-sidebar button.pooled-usage-sidebar__account-remove-btn {
   width: 1.125rem !important;
   height: 1.125rem !important;
   padding: 0 !important;
@@ -1119,48 +1119,48 @@
   opacity: 0.6 !important;
 }
 
-.usage-tracker-sidebar .usage-tracker-sidebar__account-remove-btn:hover:not(:disabled),
-.usage-tracker-sidebar button.usage-tracker-sidebar__account-remove-btn:hover:not(:disabled) {
+.pooled-usage-sidebar .pooled-usage-sidebar__account-remove-btn:hover:not(:disabled),
+.pooled-usage-sidebar button.pooled-usage-sidebar__account-remove-btn:hover:not(:disabled) {
   background: var(--usage-sidebar-hover) !important;
   color: var(--destructive) !important;
   opacity: 1 !important;
 }
 
-.usage-tracker-sidebar__account-message {
+.pooled-usage-sidebar__account-message {
   font-size: 0.625rem;
   line-height: 1.4;
   padding: 0.125rem 0;
 }
 
-.usage-tracker-sidebar__account-message[data-kind="success"] {
+.pooled-usage-sidebar__account-message[data-kind="success"] {
   color: #10b981;
 }
 
-.usage-tracker-sidebar__account-message[data-kind="error"] {
+.pooled-usage-sidebar__account-message[data-kind="error"] {
   color: var(--destructive);
 }
 
-.usage-tracker-sidebar__account-message[data-kind="info"] {
+.pooled-usage-sidebar__account-message[data-kind="info"] {
   color: var(--usage-sidebar-muted);
 }
 
-.usage-tracker-sidebar__account-item[data-status="error"] {
+.pooled-usage-sidebar__account-item[data-status="error"] {
   border-color: color-mix(in srgb, var(--destructive) 40%, var(--usage-sidebar-line));
 }
 
-.usage-tracker-sidebar .usage-tracker-sidebar__account-relogin-btn,
-.usage-tracker-sidebar button.usage-tracker-sidebar__account-relogin-btn {
+.pooled-usage-sidebar .pooled-usage-sidebar__account-relogin-btn,
+.pooled-usage-sidebar button.pooled-usage-sidebar__account-relogin-btn {
   background: color-mix(in srgb, var(--destructive) 14%, transparent) !important;
   border-color: color-mix(in srgb, var(--destructive) 40%, var(--usage-sidebar-line)) !important;
   color: var(--destructive) !important;
 }
 
-.usage-tracker-sidebar .usage-tracker-sidebar__account-relogin-btn:hover:not(:disabled),
-.usage-tracker-sidebar button.usage-tracker-sidebar__account-relogin-btn:hover:not(:disabled) {
+.pooled-usage-sidebar .pooled-usage-sidebar__account-relogin-btn:hover:not(:disabled),
+.pooled-usage-sidebar button.pooled-usage-sidebar__account-relogin-btn:hover:not(:disabled) {
   background: color-mix(in srgb, var(--destructive) 24%, transparent) !important;
 }
 
-.usage-tracker-sidebar__relogin {
+.pooled-usage-sidebar__relogin {
   display: flex;
   flex-direction: column;
   gap: 0.3125rem;
@@ -1170,20 +1170,20 @@
   background: color-mix(in srgb, var(--usage-sidebar-hover) 30%, transparent);
 }
 
-.usage-tracker-sidebar__relogin-text,
-.usage-tracker-sidebar__relogin-error {
+.pooled-usage-sidebar__relogin-text,
+.pooled-usage-sidebar__relogin-error {
   margin: 0;
   font-size: 0.625rem;
   line-height: 1.35;
   color: var(--usage-sidebar-muted);
 }
 
-.usage-tracker-sidebar__relogin-error {
+.pooled-usage-sidebar__relogin-error {
   color: var(--destructive);
   overflow-wrap: anywhere;
 }
 
-.usage-tracker-sidebar__relogin-link {
+.pooled-usage-sidebar__relogin-link {
   align-self: flex-start;
   font-size: 0.625rem;
   font-weight: 600;
@@ -1192,13 +1192,13 @@
   text-underline-offset: 2px;
 }
 
-.usage-tracker-sidebar__relogin-link:focus-visible,
-.usage-tracker-sidebar__relogin-input:focus-visible {
+.pooled-usage-sidebar__relogin-link:focus-visible,
+.pooled-usage-sidebar__relogin-input:focus-visible {
   outline: 2px solid var(--usage-sidebar-focus);
   outline-offset: 1px;
 }
 
-.usage-tracker-sidebar__relogin-input {
+.pooled-usage-sidebar__relogin-input {
   width: 100%;
   min-width: 0;
   height: 1.5rem;
@@ -1211,7 +1211,7 @@
   border-radius: 0.25rem;
 }
 
-.usage-tracker-sidebar__relogin-code {
+.pooled-usage-sidebar__relogin-code {
   align-self: flex-start;
   padding: 0.125rem 0.375rem;
   font-family: var(--font-mono, ui-monospace, monospace);
@@ -1225,7 +1225,7 @@
   user-select: all;
 }
 
-.usage-tracker-sidebar__relogin-actions {
+.pooled-usage-sidebar__relogin-actions {
   display: flex;
   justify-content: flex-end;
   gap: 0.25rem;

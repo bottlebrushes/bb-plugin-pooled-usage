@@ -230,8 +230,8 @@ export async function runCodexAppServerRequest(
       method: "initialize",
       params: {
         clientInfo: {
-          name: "bb-usage-tracker",
-          title: "Usage Tracker",
+          name: "bb-pooled-usage",
+          title: "Pooled Usage",
           version: "0.1.6",
         },
         capabilities: {

@@ -1,5 +1,14 @@
 # Changelog
 
+## Pooled Usage 0.1.0
+
+- Publish an independently maintained derivative with its own plugin ID, UI namespace, cache keys, and RPC routes.
+- Add per-account Claude usage marks, neutral Standard reset and Fable reset buttons, and grant expirations.
+- Retain the upstream MIT license and provider integrations; document OAuth access and Account Pooler requirements.
+- Update SDK compatibility and correct strict TypeScript declarations.
+
+## Upstream and local development history
+
 ## 0.1.8 - 2026-09-04
 
 - Preserve the v0.1.6 provider set (Codex, Claude Code, Cursor, Grok, and OpenCode) and add Google Antigravity quota tracking as an opt-in provider.

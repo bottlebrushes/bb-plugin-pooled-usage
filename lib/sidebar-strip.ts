@@ -31,15 +31,15 @@ import {
 } from "./sidebar-usage.ts";
 import type { CodexAccountSummary } from "./codex-accounts.ts";
 
-const ROOT_ATTRIBUTE = "data-usage-tracker-sidebar";
-const CACHE_KEY = "bb:usage-tracker:sidebar:last-known";
-const PREFERENCES_CACHE_KEY = "bb:usage-tracker:sidebar:enabled-providers";
-const COMPACT_LIMIT_CACHE_KEY = "bb:usage-tracker:sidebar:compact-limit";
+const ROOT_ATTRIBUTE = "data-pooled-usage-sidebar";
+const CACHE_KEY = "bb:pooled-usage:sidebar:last-known";
+const PREFERENCES_CACHE_KEY = "bb:pooled-usage:sidebar:enabled-providers";
+const COMPACT_LIMIT_CACHE_KEY = "bb:pooled-usage:sidebar:compact-limit";
 const AUTO_REFRESH_MS = 5 * 60_000;
 const PREFERENCES_REFRESH_MS = 5_000;
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
-const DETAILS_ID_PREFIX = "usage-tracker-sidebar-details";
-const OVERVIEW_DETAILS_ID = "usage-tracker-sidebar-overview";
+const DETAILS_ID_PREFIX = "pooled-usage-sidebar-details";
+const OVERVIEW_DETAILS_ID = "pooled-usage-sidebar-overview";
 
 interface RpcEnvelope<T> {
   ok: boolean;
@@ -141,7 +141,7 @@ async function callUsageRpc<T>(
   signal?: AbortSignal,
 ): Promise<T> {
   const response = await fetch(
-    `/api/v1/plugins/usage-tracker/rpc/${method}`,
+    `/api/v1/plugins/pooled-usage/rpc/${method}`,
     {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -307,22 +307,22 @@ function detailsId(providerId: string): string {
 function activeSidebarFocusTarget(root: HTMLElement): SidebarFocusTarget {
   const active = document.activeElement;
   if (!(active instanceof HTMLElement) || !root.contains(active)) return null;
-  if (active.classList.contains("usage-tracker-sidebar__close")) {
+  if (active.classList.contains("pooled-usage-sidebar__close")) {
     return { kind: "close" };
   }
-  if (active.classList.contains("usage-tracker-sidebar__windows")) {
+  if (active.classList.contains("pooled-usage-sidebar__windows")) {
     return { kind: "windows" };
   }
-  if (active.classList.contains("usage-tracker-sidebar__refresh")) {
+  if (active.classList.contains("pooled-usage-sidebar__refresh")) {
     return { kind: "refresh" };
   }
-  if (active.classList.contains("usage-tracker-sidebar__reset-action")) {
+  if (active.classList.contains("pooled-usage-sidebar__reset-action")) {
     return { kind: "reset" };
   }
-  if (active.classList.contains("usage-tracker-sidebar__relogin-input")) {
+  if (active.classList.contains("pooled-usage-sidebar__relogin-input")) {
     return { kind: "relogin" };
   }
-  if (active.classList.contains("usage-tracker-sidebar__summary")) {
+  if (active.classList.contains("pooled-usage-sidebar__summary")) {
     return { kind: "summary" };
   }
   if (isSidebarProviderId(active.dataset.provider)) {
@@ -341,45 +341,45 @@ function focusSidebarTarget(
       element =
         Array.from(
           root.querySelectorAll<HTMLElement>(
-            ".usage-tracker-sidebar__provider, .usage-tracker-sidebar__overview-provider",
+            ".pooled-usage-sidebar__provider, .pooled-usage-sidebar__overview-provider",
           ),
         ).find((candidate) => candidate.dataset.provider === target.providerId) ??
         null;
       break;
     case "summary":
       element = root.querySelector<HTMLElement>(
-        ".usage-tracker-sidebar__summary",
+        ".pooled-usage-sidebar__summary",
       );
       break;
     case "close":
       element = root.querySelector<HTMLElement>(
-        ".usage-tracker-sidebar__close",
+        ".pooled-usage-sidebar__close",
       );
       break;
     case "windows":
       element = root.querySelector<HTMLElement>(
-        ".usage-tracker-sidebar__windows",
+        ".pooled-usage-sidebar__windows",
       );
       break;
     case "refresh":
       element = root.querySelector<HTMLElement>(
-        ".usage-tracker-sidebar__refresh",
+        ".pooled-usage-sidebar__refresh",
       );
       break;
     case "reset":
       element = root.querySelector<HTMLElement>(
-        ".usage-tracker-sidebar__reset-confirm",
+        ".pooled-usage-sidebar__reset-confirm",
       );
       if (element === null) {
         element = root.querySelector<HTMLElement>(
-          ".usage-tracker-sidebar__reset-start",
+          ".pooled-usage-sidebar__reset-start",
         );
       }
       break;
     case "relogin":
       element =
-        root.querySelector<HTMLElement>(".usage-tracker-sidebar__relogin-input") ??
-        root.querySelector<HTMLElement>(".usage-tracker-sidebar__relogin-link");
+        root.querySelector<HTMLElement>(".pooled-usage-sidebar__relogin-input") ??
+        root.querySelector<HTMLElement>(".pooled-usage-sidebar__relogin-link");
       element?.focus({ preventScroll: true });
       if (element instanceof HTMLInputElement) {
         element.setSelectionRange(element.value.length, element.value.length);
@@ -453,9 +453,9 @@ function mergeSnapshot(
 }
 
 function progressRail(window: UsageWindow | null): HTMLSpanElement {
-  const rail = element("span", "usage-tracker-sidebar__rail");
+  const rail = element("span", "pooled-usage-sidebar__rail");
   rail.dataset.level = usageLevel(window?.usedPercent ?? null);
-  const fill = element("span", "usage-tracker-sidebar__fill");
+  const fill = element("span", "pooled-usage-sidebar__fill");
   fill.style.width = `${window?.barPercent ?? 0}%`;
   if (window === null) rail.dataset.empty = "true";
   rail.append(fill);
@@ -466,9 +466,9 @@ function detailWindowRow(
   label: string,
   window: UsageWindow | null,
 ): HTMLDivElement {
-  const row = element("div", "usage-tracker-sidebar__window");
+  const row = element("div", "pooled-usage-sidebar__window");
   row.dataset.level = usageLevel(window?.usedPercent ?? null);
-  const heading = element("div", "usage-tracker-sidebar__window-heading");
+  const heading = element("div", "pooled-usage-sidebar__window-heading");
   heading.append(
     element("span", undefined, label),
     element(
@@ -481,7 +481,7 @@ function detailWindowRow(
   row.append(
     element(
       "span",
-      "usage-tracker-sidebar__reset",
+      "pooled-usage-sidebar__reset",
       window === null ? "No limit reported" : formatResetTime(window.resetsAt),
     ),
   );
@@ -514,7 +514,7 @@ function resetActionButton(
 ): HTMLButtonElement {
   const button = element(
     "button",
-    `usage-tracker-sidebar__reset-action ${className}`,
+    `pooled-usage-sidebar__reset-action ${className}`,
     label,
   );
   button.type = "button";
@@ -530,18 +530,18 @@ function resetStatusWidget(
   detail: string,
   onDismiss?: () => void,
 ): HTMLDivElement {
-  const widget = element("div", "usage-tracker-sidebar__reset-widget");
+  const widget = element("div", "pooled-usage-sidebar__reset-widget");
   widget.dataset.status = status;
   widget.setAttribute("role", status === "error" ? "alert" : "status");
   widget.setAttribute("aria-live", "polite");
 
   const iconContainer = element(
     "div",
-    "usage-tracker-sidebar__reset-widget-icon",
+    "pooled-usage-sidebar__reset-widget-icon",
   );
   if (status === "in-progress") {
     const spinner = refreshGlyph();
-    spinner.classList.add("usage-tracker-sidebar__spin");
+    spinner.classList.add("pooled-usage-sidebar__spin");
     iconContainer.append(spinner);
   } else if (status === "success") {
     iconContainer.append(checkmarkGlyph());
@@ -551,16 +551,16 @@ function resetStatusWidget(
 
   const content = element(
     "div",
-    "usage-tracker-sidebar__reset-widget-content",
+    "pooled-usage-sidebar__reset-widget-content",
   );
   const titleEl = element(
     "strong",
-    "usage-tracker-sidebar__reset-widget-title",
+    "pooled-usage-sidebar__reset-widget-title",
     title,
   );
   const detailEl = element(
     "p",
-    "usage-tracker-sidebar__reset-widget-detail",
+    "pooled-usage-sidebar__reset-widget-detail",
     detail,
   );
   content.append(titleEl, detailEl);
@@ -570,7 +570,7 @@ function resetStatusWidget(
   if (status !== "in-progress" && onDismiss) {
     const dismissBtn = element(
       "button",
-      "usage-tracker-sidebar__reset-widget-dismiss",
+      "pooled-usage-sidebar__reset-widget-dismiss",
       "×",
     );
     dismissBtn.type = "button";
@@ -587,8 +587,8 @@ function resetSection(
   actions: ResetCardActions,
   viewedAccount?: CodexAccountSummary,
 ): HTMLDivElement {
-  const section = element("div", "usage-tracker-sidebar__resets");
-  const heading = element("div", "usage-tracker-sidebar__reset-heading");
+  const section = element("div", "pooled-usage-sidebar__resets");
+  const heading = element("div", "pooled-usage-sidebar__reset-heading");
   const count =
     viewedAccount?.resetCredits !== undefined && viewedAccount.resetCredits !== null
       ? viewedAccount.resetCredits
@@ -598,7 +598,7 @@ function resetSection(
 
   const summary = element(
     "p",
-    "usage-tracker-sidebar__reset-summary",
+    "pooled-usage-sidebar__reset-summary",
     count === null
       ? "Reset availability unavailable."
       : formatResetCredits(count),
@@ -623,7 +623,7 @@ function resetSection(
           actions.isPreparing
             ? "Checking reset availability…"
             : "Use a reset…",
-          "usage-tracker-sidebar__reset-start",
+          "pooled-usage-sidebar__reset-start",
           actions.isPreparing || actions.isConsuming,
           () => actions.onPrepare(viewedAccount?.id),
         ),
@@ -631,7 +631,7 @@ function resetSection(
     } else {
       const confirmation = element(
         "div",
-        "usage-tracker-sidebar__reset-confirmation",
+        "pooled-usage-sidebar__reset-confirmation",
       );
       confirmation.setAttribute("role", "alertdialog");
       confirmation.setAttribute("aria-label", "Confirm usage reset");
@@ -644,18 +644,18 @@ function resetSection(
       );
       const confirmationActions = element(
         "div",
-        "usage-tracker-sidebar__reset-actions",
+        "pooled-usage-sidebar__reset-actions",
       );
       confirmationActions.append(
         resetActionButton(
           "Cancel",
-          "usage-tracker-sidebar__reset-cancel",
+          "pooled-usage-sidebar__reset-cancel",
           actions.isConsuming,
           actions.onCancel,
         ),
         resetActionButton(
           actions.isConsuming ? "Using reset…" : "Yes, use reset",
-          "usage-tracker-sidebar__reset-confirm",
+          "pooled-usage-sidebar__reset-confirm",
           actions.isConsuming,
           () => actions.onConsume(viewedAccount?.id),
         ),
@@ -668,7 +668,7 @@ function resetSection(
   if (actions.message !== null) {
     const message = element(
       "p",
-      "usage-tracker-sidebar__reset-message",
+      "pooled-usage-sidebar__reset-message",
       actions.message.text,
     );
     message.dataset.kind = actions.message.kind;
@@ -691,7 +691,7 @@ function reloginButton(
   if (account.status !== "error" || relogin.state?.accountId === account.id) return null;
   const button = element(
     "button",
-    "usage-tracker-sidebar__account-btn usage-tracker-sidebar__account-relogin-btn",
+    "pooled-usage-sidebar__account-btn pooled-usage-sidebar__account-relogin-btn",
     "Sign in again",
   );
   button.type = "button";
@@ -715,7 +715,7 @@ function reloginActionButton(
 ): HTMLButtonElement {
   const button = element(
     "button",
-    `usage-tracker-sidebar__account-btn ${className}`,
+    `pooled-usage-sidebar__account-btn ${className}`,
     label,
   );
   button.type = "button";
@@ -737,7 +737,7 @@ function reloginPanel(
     if (relogin.notice?.accountId !== accountId) return null;
     const notice = element(
       "p",
-      "usage-tracker-sidebar__account-message",
+      "pooled-usage-sidebar__account-message",
       relogin.notice.text,
     );
     notice.dataset.kind = "success";
@@ -745,21 +745,21 @@ function reloginPanel(
     return notice;
   }
 
-  const panel = element("div", "usage-tracker-sidebar__relogin");
+  const panel = element("div", "pooled-usage-sidebar__relogin");
   panel.setAttribute("role", "group");
   panel.setAttribute("aria-label", `Sign in again to ${state.label}`);
   const text = (value: string): HTMLParagraphElement =>
-    element("p", "usage-tracker-sidebar__relogin-text", value);
+    element("p", "pooled-usage-sidebar__relogin-text", value);
   const link = (value: string, url: string): HTMLAnchorElement => {
-    const anchor = element("a", "usage-tracker-sidebar__relogin-link", value);
+    const anchor = element("a", "pooled-usage-sidebar__relogin-link", value);
     anchor.href = url;
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";
     return anchor;
   };
-  const buttons = element("div", "usage-tracker-sidebar__relogin-actions");
+  const buttons = element("div", "pooled-usage-sidebar__relogin-actions");
   buttons.append(
-    reloginActionButton("Cancel", "usage-tracker-sidebar__relogin-cancel", false, relogin.onCancel),
+    reloginActionButton("Cancel", "pooled-usage-sidebar__relogin-cancel", false, relogin.onCancel),
   );
 
   if (state.sessionId === null || state.url === null) {
@@ -770,7 +770,7 @@ function reloginPanel(
       link("Open Claude sign-in ↗", state.url),
       text("2. Paste the code Claude shows:"),
     );
-    const input = element("input", "usage-tracker-sidebar__relogin-input");
+    const input = element("input", "pooled-usage-sidebar__relogin-input");
     input.type = "text";
     input.value = state.code;
     input.placeholder = "Authentication code";
@@ -788,27 +788,27 @@ function reloginPanel(
     buttons.append(
       reloginActionButton(
         state.busy ? "Signing in…" : "Finish",
-        "usage-tracker-sidebar__relogin-finish",
+        "pooled-usage-sidebar__relogin-finish",
         state.busy,
         relogin.onComplete,
       ),
     );
   } else {
     panel.append(text(`Sign in as ${state.label} and enter this code:`));
-    const code = element("code", "usage-tracker-sidebar__relogin-code", state.userCode ?? "");
+    const code = element("code", "pooled-usage-sidebar__relogin-code", state.userCode ?? "");
     panel.append(code, link("Open device page ↗", state.url));
     if (state.error === null) panel.append(text("Waiting for approval…"));
   }
 
   if (state.error !== null) {
-    const error = element("p", "usage-tracker-sidebar__relogin-error", state.error);
+    const error = element("p", "pooled-usage-sidebar__relogin-error", state.error);
     error.setAttribute("role", "alert");
     panel.append(error);
     if (!state.busy) {
       buttons.append(
         reloginActionButton(
           "Start again",
-          "usage-tracker-sidebar__relogin-restart",
+          "pooled-usage-sidebar__relogin-restart",
           false,
           () => relogin.onStart(state.provider, state.accountId, state.label),
         ),
@@ -837,15 +837,15 @@ function codexAccountsSection(
   actions: CodexAccountCardActions,
   relogin: AccountReloginActions,
 ): HTMLDivElement {
-  const section = element("div", "usage-tracker-sidebar__accounts");
+  const section = element("div", "pooled-usage-sidebar__accounts");
 
-  const header = element("div", "usage-tracker-sidebar__accounts-header");
-  const heading = element("div", "usage-tracker-sidebar__accounts-heading");
+  const header = element("div", "pooled-usage-sidebar__accounts-header");
+  const heading = element("div", "pooled-usage-sidebar__accounts-heading");
   heading.append(
     element("span", undefined, "Pooled Accounts"),
     element(
       "span",
-      "usage-tracker-sidebar__accounts-count",
+      "pooled-usage-sidebar__accounts-count",
       String(actions.accounts.length),
     ),
   );
@@ -856,26 +856,26 @@ function codexAccountsSection(
   if (actions.message !== null) {
     const msg = element(
       "p",
-      "usage-tracker-sidebar__account-message",
+      "pooled-usage-sidebar__account-message",
       actions.message.text,
     );
     msg.dataset.kind = actions.message.kind;
     section.append(msg);
   }
 
-  const list = element("div", "usage-tracker-sidebar__accounts-list");
+  const list = element("div", "pooled-usage-sidebar__accounts-list");
 
   if (actions.isLoading && actions.accounts.length === 0) {
     const loading = element(
       "p",
-      "usage-tracker-sidebar__account-meta",
+      "pooled-usage-sidebar__account-meta",
       "Loading accounts…",
     );
     list.append(loading);
   } else if (actions.accounts.length === 0) {
     const empty = element(
       "p",
-      "usage-tracker-sidebar__account-meta",
+      "pooled-usage-sidebar__account-meta",
       "No pooled accounts found. Click '+ Add account' to connect one.",
     );
     list.append(empty);
@@ -884,13 +884,13 @@ function codexAccountsSection(
       const isViewed = actions.viewedAccountId
         ? account.id === actions.viewedAccountId
         : account.isPrimary;
-      const item = element("div", "usage-tracker-sidebar__account-item");
+      const item = element("div", "pooled-usage-sidebar__account-item");
       item.dataset.status = account.status;
       item.dataset.active = String(account.isPrimary);
       item.dataset.viewed = String(isViewed);
       item.dataset.enabled = String(account.enabled);
 
-      const main = element("div", "usage-tracker-sidebar__account-main");
+      const main = element("div", "pooled-usage-sidebar__account-main");
       main.title = isViewed
         ? "Viewing this account"
         : "Click to view this account";
@@ -900,7 +900,7 @@ function codexAccountsSection(
 
       const indicator = element(
         "div",
-        "usage-tracker-sidebar__account-indicator",
+        "pooled-usage-sidebar__account-indicator",
       );
       if (account.isPrimary) {
         indicator.append(checkmarkGlyph());
@@ -909,11 +909,11 @@ function codexAccountsSection(
         indicator.style.opacity = "0.35";
       }
 
-      const details = element("div", "usage-tracker-sidebar__account-details");
-      const nameRow = element("div", "usage-tracker-sidebar__account-name-row");
+      const details = element("div", "pooled-usage-sidebar__account-details");
+      const nameRow = element("div", "pooled-usage-sidebar__account-name-row");
       const name = element(
         "span",
-        "usage-tracker-sidebar__account-name",
+        "pooled-usage-sidebar__account-name",
         account.label,
       );
       nameRow.append(name);
@@ -921,21 +921,21 @@ function codexAccountsSection(
       if (account.isPrimary) {
         const badge = element(
           "span",
-          "usage-tracker-sidebar__account-badge",
+          "pooled-usage-sidebar__account-badge",
           "Active",
         );
         nameRow.append(badge);
       } else if (isViewed) {
         const badge = element(
           "span",
-          "usage-tracker-sidebar__account-badge",
+          "pooled-usage-sidebar__account-badge",
           "Viewing",
         );
         nameRow.append(badge);
       } else if (!account.enabled) {
         const badge = element(
           "span",
-          "usage-tracker-sidebar__account-badge",
+          "pooled-usage-sidebar__account-badge",
           "Disabled",
         );
         badge.dataset.disabled = "true";
@@ -956,7 +956,7 @@ function codexAccountsSection(
       }
       const meta = element(
         "span",
-        "usage-tracker-sidebar__account-meta",
+        "pooled-usage-sidebar__account-meta",
         metaParts.length > 0
           ? metaParts.join(" · ")
           : (account.email ?? "Codex"),
@@ -968,7 +968,7 @@ function codexAccountsSection(
 
       const itemActions = element(
         "div",
-        "usage-tracker-sidebar__account-actions",
+        "pooled-usage-sidebar__account-actions",
       );
       const codexRelogin = reloginButton("codex", account, relogin);
       if (codexRelogin !== null) itemActions.append(codexRelogin);
@@ -979,7 +979,7 @@ function codexAccountsSection(
         if (account.enabled) {
           const switchBtn = element(
             "button",
-            "usage-tracker-sidebar__account-btn usage-tracker-sidebar__account-switch-btn",
+            "pooled-usage-sidebar__account-btn pooled-usage-sidebar__account-switch-btn",
             isThisSwitching ? "…" : "Switch",
           );
           switchBtn.type = "button";
@@ -992,7 +992,7 @@ function codexAccountsSection(
         } else {
           const enableBtn = element(
             "button",
-            "usage-tracker-sidebar__account-btn",
+            "pooled-usage-sidebar__account-btn",
             "Enable",
           );
           enableBtn.type = "button";
@@ -1008,7 +1008,7 @@ function codexAccountsSection(
         if (actions.accounts.length > 1) {
           const removeBtn = element(
             "button",
-            "usage-tracker-sidebar__account-btn usage-tracker-sidebar__account-remove-btn",
+            "pooled-usage-sidebar__account-btn pooled-usage-sidebar__account-remove-btn",
             "×",
           );
           removeBtn.type = "button";
@@ -1048,22 +1048,22 @@ function poolAccountsSection(
   relogin: AccountReloginActions,
   resets: PoolResetActions,
 ): HTMLDivElement {
-  const section = element("div", "usage-tracker-sidebar__accounts");
-  const header = element("div", "usage-tracker-sidebar__accounts-header");
-  const heading = element("div", "usage-tracker-sidebar__accounts-heading");
+  const section = element("div", "pooled-usage-sidebar__accounts");
+  const header = element("div", "pooled-usage-sidebar__accounts-header");
+  const heading = element("div", "pooled-usage-sidebar__accounts-heading");
   heading.append(
     element("span", undefined, "Pooled Accounts"),
-    element("span", "usage-tracker-sidebar__accounts-count", String(accounts.length)),
+    element("span", "pooled-usage-sidebar__accounts-count", String(accounts.length)),
   );
   header.append(heading);
 
-  const list = element("div", "usage-tracker-sidebar__accounts-list");
+  const list = element("div", "pooled-usage-sidebar__accounts-list");
   for (const account of accounts) {
-    const item = element("div", "usage-tracker-sidebar__account-item");
+    const item = element("div", "pooled-usage-sidebar__account-item");
     item.dataset.enabled = String(account.enabled);
     item.dataset.status = account.status;
     item.dataset.provider = "claude";
-    const indicator = element("span", "usage-tracker-sidebar__pool-mark");
+    const indicator = element("span", "pooled-usage-sidebar__pool-mark");
     indicator.title = [
       account.fiveHourPercent === null ? null : `${account.fiveHourPercent}% 5h`,
       account.weeklyPercent === null ? null : `${account.weeklyPercent}% weekly`,
@@ -1076,25 +1076,25 @@ function poolAccountsSection(
     }));
     item.append(indicator);
 
-    const nameRow = element("div", "usage-tracker-sidebar__account-name-row");
-    nameRow.append(element("span", "usage-tracker-sidebar__account-name", account.label));
+    const nameRow = element("div", "pooled-usage-sidebar__account-name-row");
+    nameRow.append(element("span", "pooled-usage-sidebar__account-name", account.label));
     nameRow.title = account.label;
     if (!account.enabled) {
-      const badge = element("span", "usage-tracker-sidebar__account-badge", "Disabled");
+      const badge = element("span", "pooled-usage-sidebar__account-badge", "Disabled");
       badge.dataset.disabled = "true";
       nameRow.append(badge);
     }
 
-    const details = element("div", "usage-tracker-sidebar__account-details");
+    const details = element("div", "pooled-usage-sidebar__account-details");
     const meta = element(
       "span",
-      "usage-tracker-sidebar__account-meta",
+      "pooled-usage-sidebar__account-meta",
       account.resetsAt === null ? "" : formatResetTime(account.resetsAt),
     );
     if (account.error !== null) meta.title = account.error;
     details.append(nameRow, meta);
     item.append(details);
-    const itemActions = element("div", "usage-tracker-sidebar__account-actions");
+    const itemActions = element("div", "pooled-usage-sidebar__account-actions");
     const button = reloginButton("claude", account, relogin);
     if (button !== null) itemActions.append(button);
     for (const grant of account.resetGrants ?? []) {
@@ -1102,19 +1102,19 @@ function poolAccountsSection(
       const label = grant.kind === "fable" ? "Fable reset" : "Standard reset";
       const reset = resetActionButton(
         resets.pending === `${account.id}:${grant.id}` ? "Resetting…" : label,
-        "usage-tracker-sidebar__account-btn",
+        "pooled-usage-sidebar__account-btn",
         resets.pending !== null,
         () => resets.onReset(account, grant),
       );
       reset.title = grant.label;
       reset.setAttribute("aria-label", `${label} for ${account.label}: ${grant.label}`);
-      const row = element("div", "usage-tracker-sidebar__account-reset");
+      const row = element("div", "pooled-usage-sidebar__account-reset");
       row.append(reset);
       if (grant.expiresAt !== null) {
         const remaining = Date.parse(grant.expiresAt) - Date.now();
         const unit = remaining >= 86_400_000 ? "day" : remaining >= 3_600_000 ? "hour" : "minute";
         const count = Math.max(1, Math.ceil(remaining / (unit === "day" ? 86_400_000 : unit === "hour" ? 3_600_000 : 60_000)));
-        const expiry = element("span", "usage-tracker-sidebar__reset-expiry",
+        const expiry = element("span", "pooled-usage-sidebar__reset-expiry",
           `Expires in ${count} ${unit}${count === 1 ? "" : "s"}`);
         expiry.title = new Date(grant.expiresAt).toLocaleString(undefined, { timeZoneName: "short" });
         row.append(expiry);
@@ -1124,7 +1124,7 @@ function poolAccountsSection(
     if (itemActions.childElementCount > 0) item.append(itemActions);
     const resetError = resets.errors.get(account.id);
     if (resetError) {
-      const error = element("span", "usage-tracker-sidebar__reset-message", resetError);
+      const error = element("span", "pooled-usage-sidebar__reset-message", resetError);
       error.setAttribute("role", "alert");
       details.append(error);
     }
@@ -1146,14 +1146,14 @@ function detailsCard(
   poolResets: PoolResetActions,
   accountActions?: CodexAccountCardActions,
 ): HTMLDivElement {
-  const card = element("div", "usage-tracker-sidebar__details");
+  const card = element("div", "pooled-usage-sidebar__details");
   card.id = detailsId(provider.id);
   card.setAttribute("role", "dialog");
   card.setAttribute("aria-label", `${provider.name} usage limits`);
 
-  const header = element("div", "usage-tracker-sidebar__details-header");
-  const identity = element("div", "usage-tracker-sidebar__details-identity");
-  const mark = element("span", "usage-tracker-sidebar__details-mark");
+  const header = element("div", "pooled-usage-sidebar__details-header");
+  const identity = element("div", "pooled-usage-sidebar__details-identity");
+  const mark = element("span", "pooled-usage-sidebar__details-mark");
   mark.dataset.provider = provider.id;
   mark.append(providerGlyph(provider.id as SidebarProviderId));
 
@@ -1185,20 +1185,20 @@ function detailsCard(
   );
   identity.append(mark, title);
 
-  const close = element("button", "usage-tracker-sidebar__close");
+  const close = element("button", "pooled-usage-sidebar__close");
   close.type = "button";
   close.setAttribute("aria-label", "Close usage details");
   close.append(closeGlyph());
   close.addEventListener("click", onClose);
   // The strip drops its own refresh button on a narrow sidebar, so the card
   // carries one and keeps the action reachable at any width.
-  const actions = element("div", "usage-tracker-sidebar__details-actions");
+  const actions = element("div", "pooled-usage-sidebar__details-actions");
   actions.append(refresh, close);
   header.append(identity, actions);
 
-  const body = element("div", "usage-tracker-sidebar__details-body");
+  const body = element("div", "pooled-usage-sidebar__details-body");
 
-  const windows = element("div", "usage-tracker-sidebar__windows");
+  const windows = element("div", "pooled-usage-sidebar__windows");
   windows.tabIndex = 0;
   windows.setAttribute("role", "region");
   windows.setAttribute("aria-label", `${provider.name} usage windows`);
@@ -1240,7 +1240,7 @@ function detailsCard(
   if (provider.status !== "ok" && provider.message !== null) {
     const message = element(
       "p",
-      "usage-tracker-sidebar__message",
+      "pooled-usage-sidebar__message",
       provider.message,
     );
     if (provider.windows.length > 0) message.prepend("Last known values · ");
@@ -1260,15 +1260,15 @@ function overviewCard(
 ): HTMLDivElement {
   const card = element(
     "div",
-    "usage-tracker-sidebar__details usage-tracker-sidebar__overview",
+    "pooled-usage-sidebar__details pooled-usage-sidebar__overview",
   );
   card.id = OVERVIEW_DETAILS_ID;
   card.setAttribute("role", "dialog");
   card.setAttribute("aria-label", "Agent usage overview");
 
-  const header = element("div", "usage-tracker-sidebar__details-header");
-  const identity = element("div", "usage-tracker-sidebar__details-identity");
-  const mark = element("span", "usage-tracker-sidebar__details-mark");
+  const header = element("div", "pooled-usage-sidebar__details-header");
+  const identity = element("div", "pooled-usage-sidebar__details-identity");
+  const mark = element("span", "pooled-usage-sidebar__details-mark");
   mark.append(summaryGlyph());
   const title = element("div");
   title.append(
@@ -1277,21 +1277,21 @@ function overviewCard(
   );
   identity.append(mark, title);
 
-  const close = element("button", "usage-tracker-sidebar__close");
+  const close = element("button", "pooled-usage-sidebar__close");
   close.type = "button";
   close.setAttribute("aria-label", "Close usage overview");
   close.append(closeGlyph());
   close.addEventListener("click", onClose);
-  const actions = element("div", "usage-tracker-sidebar__details-actions");
+  const actions = element("div", "pooled-usage-sidebar__details-actions");
   actions.append(refresh, close);
   header.append(identity, actions);
 
-  const list = element("div", "usage-tracker-sidebar__overview-list");
+  const list = element("div", "pooled-usage-sidebar__overview-list");
   list.setAttribute("role", "region");
   list.setAttribute("aria-label", "Provider usage");
   for (const item of items) {
     const providerId = item.provider.id as SidebarProviderId;
-    const row = element("button", "usage-tracker-sidebar__overview-provider");
+    const row = element("button", "pooled-usage-sidebar__overview-provider");
     row.type = "button";
     row.dataset.provider = providerId;
     row.dataset.status = item.provider.status;
@@ -1307,17 +1307,17 @@ function overviewCard(
       ),
     );
 
-    const providerMark = element("span", "usage-tracker-sidebar__details-mark");
+    const providerMark = element("span", "pooled-usage-sidebar__details-mark");
     providerMark.dataset.provider = providerId;
     providerMark.append(providerGlyph(providerId));
     const name = element(
       "span",
-      "usage-tracker-sidebar__overview-name",
+      "pooled-usage-sidebar__overview-name",
       item.provider.name,
     );
     const reading = element(
       "span",
-      "usage-tracker-sidebar__reading",
+      "pooled-usage-sidebar__reading",
       sidebarUsagePrimarySelectionSummary(item.selection),
     );
     row.append(providerMark, name, progressRail(item.selection.window), reading);
@@ -1344,7 +1344,7 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
   if (typeof document !== "undefined") {
     document
       .querySelectorAll<HTMLElement>(
-        `[${ROOT_ATTRIBUTE}], .usage-tracker-sidebar`,
+        `[${ROOT_ATTRIBUTE}], .pooled-usage-sidebar`,
       )
       .forEach((el) => el.remove());
   }
@@ -1456,7 +1456,7 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
     });
 
   const refreshButton = (): HTMLButtonElement => {
-    const refresh = element("button", "usage-tracker-sidebar__refresh");
+    const refresh = element("button", "pooled-usage-sidebar__refresh");
     refresh.type = "button";
     refresh.setAttribute("aria-disabled", String(isLoading));
     refresh.dataset.loading = String(isLoading);
@@ -1916,13 +1916,13 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
     const focusTarget = requestedFocus ?? activeSidebarFocusTarget(root);
     requestedFocus = null;
     const previousDialog = root.querySelector<HTMLElement>(
-      ".usage-tracker-sidebar__details",
+      ".pooled-usage-sidebar__details",
     );
     const previousBody = root.querySelector<HTMLElement>(
-      ".usage-tracker-sidebar__details-body",
+      ".pooled-usage-sidebar__details-body",
     );
     const previousWindows = root.querySelector<HTMLElement>(
-      ".usage-tracker-sidebar__windows",
+      ".pooled-usage-sidebar__windows",
     );
     const previousScrollTop =
       selectedProviderId !== null &&
@@ -2033,7 +2033,7 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
       );
     }
 
-    const strip = element("div", "usage-tracker-sidebar__strip");
+    const strip = element("div", "pooled-usage-sidebar__strip");
     strip.dataset.providerCount = String(enabledProviderIds.length);
     strip.setAttribute("role", "group");
     strip.setAttribute("aria-label", "Agent usage limits");
@@ -2051,7 +2051,7 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
         highest === null
           ? `Agent usage overview: no usage window is available across ${items.length} providers. ${action} usage overview.`
           : `Agent usage overview: highest is ${highest.provider.name} ${primarySummary}; ${additionalCount} additional provider${additionalCount === 1 ? "" : "s"}. ${action} usage overview.`;
-      const summary = element("button", "usage-tracker-sidebar__summary");
+      const summary = element("button", "pooled-usage-sidebar__summary");
       summary.type = "button";
       summary.dataset.level = usageLevel(
         highest?.selection.window?.usedPercent ?? null,
@@ -2062,7 +2062,7 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
       summary.setAttribute("aria-label", accessibleText);
       summary.title = accessibleText;
 
-      const mark = element("span", "usage-tracker-sidebar__summary-mark");
+      const mark = element("span", "pooled-usage-sidebar__summary-mark");
       if (highest === null) {
         mark.append(summaryGlyph());
       } else {
@@ -2074,12 +2074,12 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
         mark,
         element(
           "span",
-          "usage-tracker-sidebar__reading",
+          "pooled-usage-sidebar__reading",
           isLoading && lastKnownSnapshot === null ? "…" : primarySummary,
         ),
         element(
           "span",
-          "usage-tracker-sidebar__summary-count",
+          "pooled-usage-sidebar__summary-count",
           `+${additionalCount}`,
         ),
       );
@@ -2108,7 +2108,7 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
           : "Weekly limit: none";
         const accessibleText = `${provider.name} — ${weeklyText}, ${fiveHourText}. Click to view details.`;
 
-        const button = element("button", "usage-tracker-sidebar__provider");
+        const button = element("button", "pooled-usage-sidebar__provider");
         button.type = "button";
         button.dataset.provider = providerId;
         button.dataset.status = provider.status;
@@ -2122,7 +2122,7 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
         button.setAttribute("aria-label", accessibleText);
         button.title = accessibleText;
 
-        const mark = element("span", "usage-tracker-sidebar__mark");
+        const mark = element("span", "pooled-usage-sidebar__mark");
         mark.append(
           createDrainableMark(providerId, fiveHourPercent, weeklyPercent, {
             size: 28,
@@ -2155,11 +2155,11 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
     content.push(strip);
     root.replaceChildren(...content);
     const nextBody = root.querySelector<HTMLElement>(
-      ".usage-tracker-sidebar__details-body",
+      ".pooled-usage-sidebar__details-body",
     );
     if (nextBody !== null) nextBody.scrollTop = previousScrollTop;
     const nextWindows = root.querySelector<HTMLElement>(
-      ".usage-tracker-sidebar__windows",
+      ".pooled-usage-sidebar__windows",
     );
     if (nextWindows !== null) nextWindows.scrollTop = previousScrollTop;
     if (focusTarget !== null) focusSidebarTarget(root, focusTarget);
@@ -2176,7 +2176,7 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
 
     if (typeof document !== "undefined") {
       const duplicates = document.querySelectorAll<HTMLElement>(
-        `[${ROOT_ATTRIBUTE}], .usage-tracker-sidebar`,
+        `[${ROOT_ATTRIBUTE}], .pooled-usage-sidebar`,
       );
       for (const el of duplicates) {
         if (el !== root) {
@@ -2187,7 +2187,7 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
 
     if (root !== null && root.parentElement === footerMenu) return;
     root?.remove();
-    root = element("li", "usage-tracker-sidebar");
+    root = element("li", "pooled-usage-sidebar");
     root.setAttribute(ROOT_ATTRIBUTE, "");
     root.setAttribute("data-sidebar", "menu-item");
     footerMenu.append(root);
@@ -2214,7 +2214,7 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
 
     try {
       const response = await fetch(
-        "/api/v1/plugins/usage-tracker/rpc/getUsage",
+        "/api/v1/plugins/pooled-usage/rpc/getUsage",
         {
           method: "POST",
           headers: { "content-type": "application/json" },
@@ -2252,7 +2252,7 @@ export function mountSidebarUsageStrip(signal: AbortSignal): () => void {
 
     try {
       const response = await fetch(
-        "/api/v1/plugins/usage-tracker/rpc/getPreferences",
+        "/api/v1/plugins/pooled-usage/rpc/getPreferences",
         {
           method: "POST",
           headers: { "content-type": "application/json" },

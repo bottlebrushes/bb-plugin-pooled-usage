@@ -201,7 +201,7 @@ export async function refreshAntigravityUsage(): Promise<void> {
       cached = normalizeAntigravityOutput(output, await activeAccountEmail());
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      console.warn(`[usage-tracker] Antigravity probe failed: ${message}`);
+      console.warn(`[pooled-usage] Antigravity probe failed: ${message}`);
       cached = unavailableUsage(
         error instanceof AgyExecutionError && error.code === "ENOENT" ? "not_installed" : "error",
         error instanceof AgyExecutionError && error.code === "ENOENT"

@@ -44,6 +44,7 @@ interface RawAccount {
   kind?: string;
   label?: string;
   email?: string | null;
+  codexAccountId?: string;
   enabled: boolean;
   priority: number;
   status: string;
@@ -96,7 +97,7 @@ export async function fetchCodexAccounts(
       callAccountPoolRpc<RawAccount[]>("account.list", null, overrideUrl),
       callAccountPoolRpc<{
         routing?: { codex?: boolean; claude?: boolean };
-      }>("status.get", null, overrideUrl).catch(() => ({})),
+      }>("status.get", null, overrideUrl).catch(() => ({ routing: undefined })),
     ]);
 
     const codexAccounts = rawAccounts.filter(

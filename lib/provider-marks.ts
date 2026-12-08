@@ -145,7 +145,7 @@ export function createDrainableMark(
   svg.setAttribute("viewBox", `0 0 ${viewBoxSize} ${viewBoxSize}`);
   svg.setAttribute("width", String(displaySize));
   svg.setAttribute("height", String(displaySize));
-  svg.setAttribute("class", "usage-tracker-sidebar__drainable-mark");
+  svg.setAttribute("class", "pooled-usage-sidebar__drainable-mark");
   svg.style.overflow = "visible";
   svg.style.flex = "none";
 
